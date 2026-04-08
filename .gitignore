@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# User data — saved conversations may contain private content
+sessions/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Launcher: runs chat.py with the project venv's python.
+set -e
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+exec "$DIR/.venv/bin/python" "$DIR/chat.py" "$@"
