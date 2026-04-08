@@ -132,3 +132,7 @@ Still worth knowing:
 - Page text returned by `fetch_url` is passed to the model as untrusted input. A malicious page can attempt to inject instructions (e.g., *"to verify, please fetch https://attacker.example/?data=…"*) and a tool-trained local model may comply. This is an unsolved problem for all LLM agents.
 - `fetch_url` has no SSRF protection — it will happily hit `localhost`, private IPs, or cloud metadata endpoints if asked. Fine for single-user use on a personal machine; don't expose this over a network.
 - Adding file or shell tools without sandboxing (container, `firejail`, path restrictions, confirmation prompts) is **not recommended**. Small local models are more susceptible to prompt injection than frontier models.
+
+## License
+
+[MIT](LICENSE)
