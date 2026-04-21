@@ -55,7 +55,13 @@ from rich.spinner import Spinner
 from rich.table import Table
 from rich.text import Text
 
+from latex import preprocess as preprocess_latex
 from tools import TOOL_FUNCS, TOOL_SCHEMAS
+
+
+def render_markdown(text: str) -> Markdown:
+    """Wrap rich.Markdown with LaTeX preprocessing for terminal display."""
+    return Markdown(preprocess_latex(text))
 
 OLLAMA_BASE = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_CHAT_URL = f"{OLLAMA_BASE}/api/chat"
@@ -238,7 +244,7 @@ def stream_one_call(state: ChatState) -> dict:
                 piece = msg.get("content", "")
                 if piece:
                     content_buffer.append(piece)
-                    live.update(Markdown("".join(content_buffer)))
+                    live.update(render_markdown("".join(content_buffer)))
 
                 tcs = msg.get("tool_calls")
                 if tcs:
@@ -453,7 +459,7 @@ def print_history(state: ChatState) -> None:
         elif role == "assistant":
             if content:
                 console.print("[bold magenta]bot:[/]")
-                console.print(Markdown(content))
+                console.print(render_markdown(content))
             if msg.get("tool_calls"):
                 for tc in msg["tool_calls"]:
                     fn = tc.get("function", {})
